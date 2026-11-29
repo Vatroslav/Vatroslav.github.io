@@ -636,6 +636,14 @@ window.PORTFOLIO = {
         "name": "Tabletop and play",
         "items": [
           {
+            "name": "TOW2: Inventory Companion",
+            "description": "The Outer Worlds 2 companion app: your inventory from the latest save in its own window for a second monitor, drawn with the game's own icons and tiles. Refreshes when the game saves.",
+            "status": "open-source",
+            "started": "2026-11",
+            "lastWorked": "2026-11",
+            "url": "https://github.com/Vatroslav/outer-worlds-2-inventory"
+          },
+          {
             "name": "G1R: Inventory Sort",
             "description": "Gothic 1 Remake mod: sorts the inventory by item type, then strength, then name.",
             "status": "open-source",
