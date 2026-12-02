@@ -637,7 +637,7 @@ window.PORTFOLIO = {
         "items": [
           {
             "name": "TOW2: QUACK",
-            "description": "Questionably Useful Auxiliary Companion Kit for The Outer Worlds 2, in its own window on a second monitor: your inventory from the latest save drawn with the game's own icons, the locks and checks you can't pass yet, and the quest items and collectibles still lying on explored ground. Refreshes when the game saves.",
+            "description": "Questionably Useful Auxiliary Companion Kit for The Outer Worlds 2: a second-monitor window with your inventory, the checks you can't pass yet and the items you walked past.",
             "status": "open-source",
             "started": "2026-11",
             "lastWorked": "2026-12",
