@@ -636,12 +636,12 @@ window.PORTFOLIO = {
         "name": "Tabletop and play",
         "items": [
           {
-            "name": "TOW2: Inventory Companion",
-            "description": "The Outer Worlds 2 companion app: your inventory from the latest save in its own window for a second monitor, drawn with the game's own icons and tiles. Refreshes when the game saves.",
+            "name": "TOW2: QUACK",
+            "description": "Questionably Useful Auxiliary Companion Kit for The Outer Worlds 2, in its own window on a second monitor: your inventory from the latest save drawn with the game's own icons, the locks and checks you can't pass yet, and the quest items and collectibles still lying on explored ground. Refreshes when the game saves.",
             "status": "open-source",
             "started": "2026-11",
-            "lastWorked": "2026-11",
-            "url": "https://github.com/Vatroslav/outer-worlds-2-inventory"
+            "lastWorked": "2026-12",
+            "url": "https://github.com/Vatroslav/outer-worlds-2-quack"
           },
           {
             "name": "G1R: Inventory Sort",
