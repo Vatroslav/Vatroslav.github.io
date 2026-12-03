@@ -427,6 +427,15 @@ window.PORTFOLIO = {
             "url": "https://github.com/Vatroslav/miro-distraction-free"
           },
           {
+            "name": "Reddit to Claude Code",
+            "description": "Chrome extension: one click copies the open Reddit thread, with replies under their parent, ready to paste into Claude Code.",
+            "status": "open-source",
+            "started": "2026-12",
+            "lastWorked": "2026-12",
+            "active": true,
+            "url": "https://github.com/Vatroslav/reddit-to-claude-code"
+          },
+          {
             "name": "Portfolio",
             "description": "This page. Plain HTML, CSS and JavaScript, with every number computed from one data file.",
             "status": "open-source",
