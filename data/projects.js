@@ -542,12 +542,12 @@ window.PORTFOLIO = {
           },
           {
             "name": "Nestworks",
-            "description": "A cozy factory game: chain colored blocks, pack a finished chain into a module, build bigger modules from those.",
-            "status": "private",
+            "description": "A cozy factory game: chain colored blocks, frame a finished chain into a module, nest modules inside bigger ones.",
+            "status": "live",
             "started": "2026-11",
-            "lastWorked": "2026-11",
+            "lastWorked": "2026-12",
             "active": true,
-            "url": null
+            "url": "https://vatroslav.github.io/nestworks/"
           },
           {
             "name": "Choose Your Leaders",
