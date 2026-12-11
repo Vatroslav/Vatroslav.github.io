@@ -178,9 +178,21 @@
   function renderBand() {
     byId("after-hours-heading").textContent = copy.afterHoursHeading;
     byId("after-hours-intro").textContent = data.afterHours.intro;
+    /* Show all under the total opens every row of every After hours group.
+       It hides itself, so the keyboard goes to the first group. */
+    const button = el("button", { class: "show-all", type: "button" }, [copy.showAll]);
+    button.addEventListener("click", () => {
+      groupBoards.forEach((board) => {
+        board.rows = Infinity;
+        refreshBoard(board);
+      });
+      groupBoards[0].toggle.focus();
+    });
+    showAll = el("div", { class: "band__all" }, [button]);
     byId("after-hours-total").replaceChildren(
       el("span", { class: "band__count" }, [String(afterHoursItems.length)]),
-      el("span", { class: "band__count-label" }, [fill(copy.totalLabel, { groups: groups.length })])
+      el("span", { class: "band__count-label" }, [fill(copy.totalLabel, { groups: groups.length })]),
+      showAll
     );
   }
 
@@ -312,7 +324,7 @@
     board.toggle.setAttribute("aria-expanded", String(shownRows > 0));
     board.more.hidden = shownRows === 0 || left === 0;
     board.left = left;
-    /* Show all next to the status chips is there while any After hours group still has rows to show. */
+    /* Show all under the total is there while any After hours group still has rows to show. */
     if (showAll) showAll.hidden = groupBoards.every((groupBoard) => groupBoard.left === 0);
     board.more.replaceChildren(copy.moreRow, el("span", { class: "more__left" }, [fill(copy.moreLeft, { count: left })]));
   }
@@ -351,17 +363,7 @@
 
     mount.setAttribute("role", "group");
     mount.setAttribute("aria-label", copy.chipsLabel);
-    /* Opens every row of every After hours group. It hides itself, so the keyboard goes to the first group. */
-    showAll = el("button", { class: "chip chip--all", type: "button" }, [copy.showAll]);
-    showAll.addEventListener("click", () => {
-      groupBoards.forEach((board) => {
-        board.rows = Infinity;
-        refreshBoard(board);
-      });
-      groupBoards[0].toggle.focus();
-    });
-
-    mount.replaceChildren(...buttons, showAll);
+    mount.replaceChildren(...buttons);
   }
 
   function renderFooter() {

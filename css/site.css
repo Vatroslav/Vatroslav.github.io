@@ -685,13 +685,45 @@ button:focus-visible {
   cursor: pointer;
 }
 
-/* Show all is an action, not a filter: grey text without a frame, so it does not read as one more chip. */
-.chip--all {
-  border-color: transparent;
-  color: var(--ink-muted);
+/* Show all: grey text without a frame, right under the After hours number.
+   The total becomes a grid so Show all lines up with the number, with the label beside the number;
+   where the label does not fit beside it, its words wrap instead of the label dropping under the number. */
+.band__total {
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content);
+  justify-content: end;
+  align-items: end;
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
 }
 
-.chip--all:hover {
+.band__all {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+@media (max-width: 1023px) {
+  .band__total {
+    justify-content: start;
+  }
+}
+
+.show-all {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.show-all:hover {
   color: var(--band-ink);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -701,7 +733,7 @@ button:focus-visible {
 .board[hidden],
 .work-cells[hidden],
 .more[hidden],
-.chip[hidden] {
+.band__all[hidden] {
   display: none;
 }
 
