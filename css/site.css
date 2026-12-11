@@ -685,8 +685,16 @@ button:focus-visible {
   cursor: pointer;
 }
 
+/* Show all is an action, not a filter: grey text without a frame, so it does not read as one more chip. */
+.chip--all {
+  border-color: transparent;
+  color: var(--ink-muted);
+}
+
 .chip--all:hover {
-  border-color: var(--band-ink);
+  color: var(--band-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .cell[hidden],
