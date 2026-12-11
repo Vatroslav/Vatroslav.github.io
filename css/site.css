@@ -636,6 +636,96 @@ button:focus-visible {
   line-height: 1;
 }
 
+/* Open and close: the heading is a button, and a closed section shows only its title and count.
+   An open board shows its rows one at a time through the button under it (js/board.js). */
+.section-bar__title,
+.group__title {
+  flex: 1;
+  min-width: 0;
+}
+
+.toggle {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+}
+
+.toggle__name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25em;
+}
+
+.toggle__sign {
+  display: inline-block;
+  width: 0.6em;
+  color: var(--ink-muted);
+  font-size: 0.6em;
+  font-weight: 400;
+}
+
+.toggle__sign::before {
+  content: "+";
+}
+
+.toggle[aria-expanded="true"] .toggle__sign::before {
+  content: "\2212";
+}
+
+.is-closed .group__bar {
+  border-bottom: 0;
+}
+
+.cell[hidden],
+.board[hidden],
+.work-cells[hidden],
+.more[hidden] {
+  display: none;
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-4) var(--gutter);
+  border: 0;
+  border-bottom: var(--hairline) solid var(--line);
+  background: var(--ground);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.more:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.more__left {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Shown only without JavaScript */
 .noscript-list {
   margin: 0;

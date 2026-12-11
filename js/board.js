@@ -163,11 +163,16 @@
   }
 
   function renderWork() {
-    byId("work-heading").textContent = copy.workHeading;
-    byId("work-count").textContent = fill(copy.workCount, { count: shownWork.length });
-    const cells = byId("work-cells");
-    cells.replaceChildren(...shownWork.map((item) => renderCell(item, "h3", "work")));
-    boards.push({ node: cells, items: shownWork, colsVar: "--work-cols" });
+    const heading = byId("work-heading");
+    const count = byId("work-count");
+    count.textContent = fill(copy.workCount, { count: shownWork.length });
+    const node = byId("work-cells");
+    const cells = shownWork.map((item) => renderCell(item, "h3", "work"));
+    node.replaceChildren(...cells);
+    const board = addBoard({ node, cells, items: shownWork, colsVar: "--work-cols", open: data.startOpen.work });
+    /* The count moves into the heading's button, so the whole bar opens and closes the section. */
+    heading.replaceChildren(toggleButton(board, copy.workHeading, count));
+    node.after(board.more);
   }
 
   function renderBand() {
@@ -189,33 +194,66 @@
     return group.items.slice().sort((a, b) => rank(a) - rank(b));
   }
 
+  /* Boards open and close, and open one row at a time.
+     board.rows is how many rows are shown: 0 is closed, Infinity is all of them. */
+
   const boards = [];
+
+  function addBoard({ node, cells, items, colsVar, open }) {
+    const board = { node, cells, items, colsVar, rows: open ? Infinity : 0 };
+    node.id = node.id || "board-" + boards.length;
+    board.more = el("button", { class: "more", type: "button", "aria-controls": node.id }, []);
+    board.more.addEventListener("click", () => {
+      board.rows += 1;
+      refreshBoard(board);
+      /* Keep the keyboard on the button, or on the bar once every row is out. */
+      if (board.more.hidden) board.toggle.focus();
+    });
+    boards.push(board);
+    return board;
+  }
+
+  function toggleButton(board, title, count) {
+    board.toggle = el(
+      "button",
+      { class: "toggle", type: "button", "aria-controls": board.node.id },
+      [el("span", { class: "toggle__name" }, [el("span", { class: "toggle__sign", "aria-hidden": "true" }), title]), count]
+    );
+    board.toggle.addEventListener("click", () => {
+      board.rows = board.rows > 0 ? 0 : 1;
+      refreshBoard(board);
+    });
+    return board.toggle;
+  }
 
   function renderGroups() {
     byId("groups").replaceChildren(
       ...groups.map((group, index) => {
         const headingId = "group-" + index;
         const items = sortedItems(group);
-        const board = el("div", { class: "board" }, items.map((item) => renderCell(item, "h4")));
-        boards.push({ node: board, items: items, colsVar: "--board-cols" });
+        const cells = items.map((item) => renderCell(item, "h4"));
+        const node = el("div", { class: "board", id: "group-board-" + index }, cells);
+        const board = addBoard({ node, cells, items, colsVar: "--board-cols", open: data.startOpen.groups });
+        const count = el("span", { class: "group__count" }, [String(items.length)]);
         return el("section", { class: "group", "aria-labelledby": headingId }, [
           el("div", { class: "group__bar" }, [
-            el("h3", { class: "group__title", id: headingId }, [group.name]),
-            el("span", { class: "group__count" }, [String(items.length)])
+            el("h3", { class: "group__title", id: headingId }, [toggleButton(board, group.name, count)])
           ]),
-          board
+          node,
+          board.more
         ]);
       })
     );
   }
 
-  /* Filler cells. Packs the items the way CSS dense auto-flow does and counts the gaps left in the used rows. */
+  /* Packs the items the way CSS dense auto-flow does. Returns the row each item starts in and the grid it fills.
+     An item never moves when items packed after it are hidden, so a board cut after a row keeps its layout. */
 
-  function countGaps(items, cols, featuredRows) {
-    const rows = [];
-    const isFree = (row, col) => !rows[row] || !rows[row][col];
+  function pack(items, cols, featuredRows) {
+    const grid = [];
+    const isFree = (row, col) => !grid[row] || !grid[row][col];
 
-    items.forEach((item) => {
+    const rowOf = items.map((item) => {
       const width = item.featured ? Math.min(2, cols) : 1;
       const height = hasImageSlot(item) ? featuredRows : 1;
       for (let row = 0; ; row++) {
@@ -228,33 +266,47 @@
           }
           if (fits) {
             for (let y = row; y < row + height; y++) {
-              rows[y] = rows[y] || [];
-              for (let x = col; x < col + width; x++) rows[y][x] = true;
+              grid[y] = grid[y] || [];
+              for (let x = col; x < col + width; x++) grid[y][x] = true;
             }
-            return;
+            return row;
           }
         }
       }
     });
 
-    let gaps = 0;
-    for (let y = 0; y < rows.length; y++) {
-      for (let x = 0; x < cols; x++) {
-        if (isFree(y, x)) gaps++;
-      }
-    }
-    return gaps;
+    return { rowOf, isFree, rowCount: grid.length };
   }
 
-  function refreshFillers() {
+  /* Hides the cells below the shown rows, then fills the gaps left in the shown rows with filler cells. */
+  function refreshBoard(board) {
     const styles = getComputedStyle(document.documentElement);
     const featuredRows = parseInt(styles.getPropertyValue("--featured-rows"), 10);
-    boards.forEach(({ node, items, colsVar }) => {
-      const cols = parseInt(styles.getPropertyValue(colsVar), 10);
-      node.querySelectorAll(".blank").forEach((blank) => blank.remove());
-      const gaps = countGaps(items, cols, featuredRows);
-      for (let i = 0; i < gaps; i++) node.append(el("div", { class: "blank", "aria-hidden": "true" }));
+    const cols = parseInt(styles.getPropertyValue(board.colsVar), 10);
+    const { rowOf, isFree, rowCount } = pack(board.items, cols, featuredRows);
+    const shownRows = Math.min(board.rows, rowCount);
+
+    board.cells.forEach((cell, index) => {
+      cell.hidden = rowOf[index] >= shownRows;
     });
+
+    board.node.querySelectorAll(".blank").forEach((blank) => blank.remove());
+    for (let y = 0; y < shownRows; y++) {
+      for (let x = 0; x < cols; x++) {
+        if (isFree(y, x)) board.node.append(el("div", { class: "blank", "aria-hidden": "true" }));
+      }
+    }
+
+    const left = rowOf.filter((row) => row >= shownRows).length;
+    board.node.hidden = shownRows === 0;
+    board.node.parentElement.classList.toggle("is-closed", shownRows === 0);
+    board.toggle.setAttribute("aria-expanded", String(shownRows > 0));
+    board.more.hidden = shownRows === 0 || left === 0;
+    board.more.replaceChildren(copy.moreRow, el("span", { class: "more__left" }, [fill(copy.moreLeft, { count: left })]));
+  }
+
+  function refreshBoards() {
+    boards.forEach(refreshBoard);
   }
 
   function renderChips() {
@@ -303,10 +355,10 @@
   renderChips();
   renderGroups();
   renderFooter();
-  refreshFillers();
+  refreshBoards();
 
   /* These two widths match the breakpoints in css/tokens.css. */
   ["(min-width: 1024px)", "(min-width: 640px)"].forEach((query) => {
-    window.matchMedia(query).addEventListener("change", refreshFillers);
+    window.matchMedia(query).addEventListener("change", refreshBoards);
   });
 })();
