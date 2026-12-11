@@ -644,9 +644,10 @@ button:focus-visible {
   min-width: 0;
 }
 
+/* The sign sits at the middle of the title's height, also when the title takes two lines. */
 .toggle {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.25em;
   padding: 0;
   border: 0;
@@ -665,6 +666,7 @@ button:focus-visible {
   color: var(--ink-muted);
   font-size: 0.6em;
   font-weight: 400;
+  line-height: 1;
 }
 
 .toggle__sign::before {
@@ -683,58 +685,15 @@ button:focus-visible {
   cursor: pointer;
 }
 
-.show-all {
-  flex: none;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink-muted);
-  cursor: pointer;
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.show-all:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* On a phone Show all goes on its own line under the title, so it does not take width from the title. */
-@media (max-width: 639px) {
-  .section-bar,
-  .group__bar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: var(--space-4);
-    align-items: end;
-  }
-
-  .section-bar__count,
-  .group__count {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .show-all {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: start;
-    min-height: 36px;
-    margin-bottom: calc(-1 * var(--space-2));
-  }
+.chip--all:hover {
+  border-color: var(--band-ink);
 }
 
 .cell[hidden],
 .board[hidden],
 .work-cells[hidden],
 .more[hidden],
-.show-all[hidden] {
+.chip[hidden] {
   display: none;
 }
 

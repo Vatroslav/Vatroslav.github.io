@@ -172,7 +172,6 @@
     const board = addBoard({ node, cells, items: shownWork, colsVar: "--work-cols", open: data.startOpen.work });
     addControls(board, copy.workHeading, count);
     heading.replaceChildren(board.toggle);
-    count.before(board.all);
     node.after(board.more);
   }
 
@@ -199,6 +198,8 @@
      board.rows is how many rows are shown: 0 is closed, Infinity is all of them. */
 
   const boards = [];
+  const groupBoards = [];
+  let showAll = null;
 
   function addBoard({ node, cells, items, colsVar, open }) {
     const board = { node, cells, items, colsVar, rows: open ? Infinity : 0 };
@@ -214,7 +215,7 @@
     return board;
   }
 
-  /* The heading opens and closes the board, Show all next to it opens every row.
+  /* The heading opens and closes the board.
      The count is not a button, but a click on it does what a click on the heading does. */
   function addControls(board, title, count) {
     board.toggle = el(
@@ -225,14 +226,6 @@
     board.toggle.addEventListener("click", () => {
       board.rows = board.rows > 0 ? 0 : 1;
       refreshBoard(board);
-    });
-
-    board.all = el("button", { class: "show-all", type: "button", "aria-controls": board.node.id }, [copy.showAll]);
-    board.all.addEventListener("click", () => {
-      board.rows = Infinity;
-      refreshBoard(board);
-      /* Show all hides itself, so the keyboard goes back to the heading. */
-      board.toggle.focus();
     });
 
     count.classList.add("is-clickable");
@@ -247,12 +240,12 @@
         const cells = items.map((item) => renderCell(item, "h4"));
         const node = el("div", { class: "board", id: "group-board-" + index }, cells);
         const board = addBoard({ node, cells, items, colsVar: "--board-cols", open: data.startOpen.groups });
+        groupBoards.push(board);
         const count = el("span", { class: "group__count" }, [String(items.length)]);
         addControls(board, group.name, count);
         return el("section", { class: "group", "aria-labelledby": headingId }, [
           el("div", { class: "group__bar" }, [
             el("h3", { class: "group__title", id: headingId }, [board.toggle]),
-            board.all,
             count
           ]),
           node,
@@ -318,7 +311,9 @@
     board.node.parentElement.classList.toggle("is-closed", shownRows === 0);
     board.toggle.setAttribute("aria-expanded", String(shownRows > 0));
     board.more.hidden = shownRows === 0 || left === 0;
-    board.all.hidden = left === 0;
+    board.left = left;
+    /* Show all next to the status chips is there while any After hours group still has rows to show. */
+    if (showAll) showAll.hidden = groupBoards.every((groupBoard) => groupBoard.left === 0);
     board.more.replaceChildren(copy.moreRow, el("span", { class: "more__left" }, [fill(copy.moreLeft, { count: left })]));
   }
 
@@ -356,7 +351,17 @@
 
     mount.setAttribute("role", "group");
     mount.setAttribute("aria-label", copy.chipsLabel);
-    mount.replaceChildren(...buttons);
+    /* Opens every row of every After hours group. It hides itself, so the keyboard goes to the first group. */
+    showAll = el("button", { class: "chip chip--all", type: "button" }, [copy.showAll]);
+    showAll.addEventListener("click", () => {
+      groupBoards.forEach((board) => {
+        board.rows = Infinity;
+        refreshBoard(board);
+      });
+      groupBoards[0].toggle.focus();
+    });
+
+    mount.replaceChildren(...buttons, showAll);
   }
 
   function renderFooter() {
