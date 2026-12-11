@@ -170,8 +170,9 @@
     const cells = shownWork.map((item) => renderCell(item, "h3", "work"));
     node.replaceChildren(...cells);
     const board = addBoard({ node, cells, items: shownWork, colsVar: "--work-cols", open: data.startOpen.work });
-    /* The count moves into the heading's button, so the whole bar opens and closes the section. */
-    heading.replaceChildren(toggleButton(board, copy.workHeading, count));
+    addControls(board, copy.workHeading, count);
+    heading.replaceChildren(board.toggle);
+    count.before(board.all);
     node.after(board.more);
   }
 
@@ -213,17 +214,29 @@
     return board;
   }
 
-  function toggleButton(board, title, count) {
+  /* The heading opens and closes the board, Show all next to it opens every row.
+     The count is not a button, but a click on it does what a click on the heading does. */
+  function addControls(board, title, count) {
     board.toggle = el(
       "button",
       { class: "toggle", type: "button", "aria-controls": board.node.id },
-      [el("span", { class: "toggle__name" }, [el("span", { class: "toggle__sign", "aria-hidden": "true" }), title]), count]
+      [el("span", { class: "toggle__sign", "aria-hidden": "true" }), title]
     );
     board.toggle.addEventListener("click", () => {
       board.rows = board.rows > 0 ? 0 : 1;
       refreshBoard(board);
     });
-    return board.toggle;
+
+    board.all = el("button", { class: "show-all", type: "button", "aria-controls": board.node.id }, [copy.showAll]);
+    board.all.addEventListener("click", () => {
+      board.rows = Infinity;
+      refreshBoard(board);
+      /* Show all hides itself, so the keyboard goes back to the heading. */
+      board.toggle.focus();
+    });
+
+    count.classList.add("is-clickable");
+    count.addEventListener("click", () => board.toggle.click());
   }
 
   function renderGroups() {
@@ -235,9 +248,12 @@
         const node = el("div", { class: "board", id: "group-board-" + index }, cells);
         const board = addBoard({ node, cells, items, colsVar: "--board-cols", open: data.startOpen.groups });
         const count = el("span", { class: "group__count" }, [String(items.length)]);
+        addControls(board, group.name, count);
         return el("section", { class: "group", "aria-labelledby": headingId }, [
           el("div", { class: "group__bar" }, [
-            el("h3", { class: "group__title", id: headingId }, [toggleButton(board, group.name, count)])
+            el("h3", { class: "group__title", id: headingId }, [board.toggle]),
+            board.all,
+            count
           ]),
           node,
           board.more
@@ -302,6 +318,7 @@
     board.node.parentElement.classList.toggle("is-closed", shownRows === 0);
     board.toggle.setAttribute("aria-expanded", String(shownRows > 0));
     board.more.hidden = shownRows === 0 || left === 0;
+    board.all.hidden = left === 0;
     board.more.replaceChildren(copy.moreRow, el("span", { class: "more__left" }, [fill(copy.moreLeft, { count: left })]));
   }
 

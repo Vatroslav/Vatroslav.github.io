@@ -10,7 +10,8 @@
 // exist as static HTML in index.html for readers without JavaScript. Change them in both places.
 // The share image og.png also shows the name and tagline, so it has to be redone if they change.
 // startOpen: whether At work and the After hours groups start open. Clicking a heading opens a closed
-// section one row deep; the button under the board shows one more row each time.
+// section one row deep; the button under the board shows one more row each time, and Show all next
+// to the heading shows every row at once.
 window.PORTFOLIO = {
   "showCv": false,
   "showImagePlaceholders": false,
@@ -19,8 +20,9 @@ window.PORTFOLIO = {
     "groups": false
   },
   "copy": {
-    "moreRow": "Show next row",
-    "moreLeft": "{count} more",
+    "moreRow": "Show more",
+    "moreLeft": "{count} left",
+    "showAll": "Show all",
     "workHeading": "At work",
     "workCount": "{count}",
     "afterHoursHeading": "After hours",

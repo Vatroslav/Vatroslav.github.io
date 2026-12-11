@@ -645,11 +645,9 @@ button:focus-visible {
 }
 
 .toggle {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-4);
-  width: 100%;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25em;
   padding: 0;
   border: 0;
   background: none;
@@ -659,12 +657,6 @@ button:focus-visible {
   letter-spacing: inherit;
   text-align: left;
   text-transform: inherit;
-}
-
-.toggle__name {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.25em;
 }
 
 .toggle__sign {
@@ -687,10 +679,62 @@ button:focus-visible {
   border-bottom: 0;
 }
 
+.is-clickable {
+  cursor: pointer;
+}
+
+.show-all {
+  flex: none;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.show-all:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* On a phone Show all goes on its own line under the title, so it does not take width from the title. */
+@media (max-width: 639px) {
+  .section-bar,
+  .group__bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-4);
+    align-items: end;
+  }
+
+  .section-bar__count,
+  .group__count {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .show-all {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    min-height: 36px;
+    margin-bottom: calc(-1 * var(--space-2));
+  }
+}
+
 .cell[hidden],
 .board[hidden],
 .work-cells[hidden],
-.more[hidden] {
+.more[hidden],
+.show-all[hidden] {
   display: none;
 }
 
