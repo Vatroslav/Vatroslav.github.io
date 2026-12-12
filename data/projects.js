@@ -62,7 +62,8 @@ window.PORTFOLIO = {
       "status": "live",
       "lastWorked": null,
       "period": "Since 2022",
-      "url": "https://tabu.hr/en"
+      "url": "https://tabu.hr/en",
+      "featured": true
     },
     {
       "name": "Tabu C2C app",
@@ -72,7 +73,8 @@ window.PORTFOLIO = {
       "lastWorked": "2026-11",
       "active": true,
       "url": "https://app.tabu.hr/",
-      "actionLabel": "Sign in"
+      "actionLabel": "Sign in",
+      "featured": true
     },
     {
       "name": "Tabu C2B demo",
@@ -81,7 +83,8 @@ window.PORTFOLIO = {
       "started": "2026-07",
       "lastWorked": "2026-11",
       "active": true,
-      "url": "https://business-app.tabu.hr/demo?lang=en"
+      "url": "https://business-app.tabu.hr/demo?lang=en",
+      "featured": true
     },
     {
       "name": "Tabu industry demo",
@@ -108,7 +111,8 @@ window.PORTFOLIO = {
       "started": "2026-10",
       "lastWorked": "2026-10",
       "active": true,
-      "url": "https://github.com/Vatroslav/ai-dev-playbook"
+      "url": "https://github.com/Vatroslav/ai-dev-playbook",
+      "featured": true
     },
     {
       "name": "Next.js CSP nonce repro",
@@ -127,6 +131,16 @@ window.PORTFOLIO = {
         "name": "Claude Code and AI tooling",
         "items": [
           {
+            "name": "Text Review",
+            "description": "Figma-style comments on text for Claude Code: select words, comment, see word-level changes between versions.",
+            "status": "open-source",
+            "started": "2026-10",
+            "lastWorked": "2026-10",
+            "active": true,
+            "url": "https://github.com/Vatroslav/cc-text-review",
+            "featured": true
+          },
+          {
             "name": "Personal OS",
             "description": "My personal productivity system: goals, tasks, decisions and knowledge, run with AI assistance.",
             "status": "private",
@@ -143,18 +157,7 @@ window.PORTFOLIO = {
             "started": "2026-10",
             "lastWorked": "2026-10",
             "active": true,
-            "url": "https://github.com/Vatroslav/cc-mod-ferro",
-            "featured": true
-          },
-          {
-            "name": "Text Review",
-            "description": "Figma-style comments on text for Claude Code: select words, comment, see word-level changes between versions.",
-            "status": "open-source",
-            "started": "2026-10",
-            "lastWorked": "2026-10",
-            "active": true,
-            "url": "https://github.com/Vatroslav/cc-text-review",
-            "featured": true
+            "url": "https://github.com/Vatroslav/cc-mod-ferro"
           },
           {
             "name": "Suggestion Sentence Case",
@@ -163,8 +166,7 @@ window.PORTFOLIO = {
             "started": "2026-10",
             "lastWorked": "2026-10",
             "active": true,
-            "url": "https://github.com/Vatroslav/cc-mod-suggestion-sentence-case",
-            "featured": true
+            "url": "https://github.com/Vatroslav/cc-mod-suggestion-sentence-case"
           },
           {
             "name": "Health",
@@ -289,16 +291,6 @@ window.PORTFOLIO = {
         "name": "Everyday tools",
         "items": [
           {
-            "name": "Spotify Auto Skipper",
-            "description": "Auto-skips Spotify songs you've recently scrobbled on Last.fm.",
-            "status": "open-source",
-            "started": "2025-10",
-            "lastWorked": "2026-10",
-            "active": true,
-            "url": "https://github.com/Vatroslav/spotify-auto-skipper",
-            "featured": true
-          },
-          {
             "name": "Stash",
             "description": "A personal read-later: paste a link or text, tick it off when done.",
             "status": "live",
@@ -306,6 +298,16 @@ window.PORTFOLIO = {
             "lastWorked": "2026-10",
             "active": true,
             "url": "https://stashitforlater.com/",
+            "featured": true
+          },
+          {
+            "name": "Spotify Auto Skipper",
+            "description": "Auto-skips Spotify songs you've recently scrobbled on Last.fm.",
+            "status": "open-source",
+            "started": "2025-10",
+            "lastWorked": "2026-10",
+            "active": true,
+            "url": "https://github.com/Vatroslav/spotify-auto-skipper",
             "featured": true
           },
           {
