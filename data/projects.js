@@ -307,17 +307,8 @@ window.PORTFOLIO = {
       },
       {
         "name": "Everyday tools",
+        "sortBy": "lastWorked",
         "items": [
-          {
-            "name": "Stash",
-            "description": "A personal read-later: paste a link or text, tick it off when done.",
-            "status": "live",
-            "started": "2026-06",
-            "lastWorked": "2026-10",
-            "active": true,
-            "url": "https://stashitforlater.com/",
-            "featured": true
-          },
           {
             "name": "Spotify Auto Skipper",
             "description": "Auto-skips Spotify songs you've recently scrobbled on Last.fm.",
@@ -326,6 +317,16 @@ window.PORTFOLIO = {
             "lastWorked": "2026-10",
             "active": true,
             "url": "https://github.com/Vatroslav/spotify-auto-skipper",
+            "featured": true
+          },
+          {
+            "name": "Stash",
+            "description": "A personal read-later: paste a link or text, tick it off when done.",
+            "status": "live",
+            "started": "2026-06",
+            "lastWorked": "2026-10",
+            "active": true,
+            "url": "https://stashitforlater.com/",
             "featured": true
           },
           {
@@ -495,14 +496,15 @@ window.PORTFOLIO = {
       },
       {
         "name": "Games",
+        "sortBy": "lastWorked",
         "items": [
           {
-            "name": "Left-Right-Onwards",
-            "description": "Pick a gate, build your stats, survive the fight. Started in Unity, rewritten for the web.",
+            "name": "Sudoku Variants",
+            "description": "Sudoku with combinable variant rules: Diagonal, Hyper, Jigsaw and more.",
             "status": "live",
-            "started": "2025-07",
-            "lastWorked": "2026-09",
-            "url": "https://vatroslav.itch.io/lro",
+            "started": "2026-06",
+            "lastWorked": "2026-07",
+            "url": "https://vatroslav.itch.io/sudoku-variants",
             "featured": true
           },
           {
@@ -515,12 +517,12 @@ window.PORTFOLIO = {
             "featured": true
           },
           {
-            "name": "Sudoku Variants",
-            "description": "Sudoku with combinable variant rules: Diagonal, Hyper, Jigsaw and more.",
+            "name": "Left-Right-Onwards",
+            "description": "Pick a gate, build your stats, survive the fight. Started in Unity, rewritten for the web.",
             "status": "live",
-            "started": "2026-06",
-            "lastWorked": "2026-07",
-            "url": "https://vatroslav.itch.io/sudoku-variants"
+            "started": "2025-07",
+            "lastWorked": "2026-09",
+            "url": "https://vatroslav.itch.io/lro"
           },
           {
             "name": "Expanding Tic-Tac-Toe",
