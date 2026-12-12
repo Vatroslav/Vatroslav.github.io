@@ -72,7 +72,7 @@ window.PORTFOLIO = {
       "description": "Compare your salary with peers in the same position. Built with Claude Code and live since June 2026, it replaced a slow BI report. The salary survey gets you an account.",
       "status": "live",
       "started": "2026-05",
-      "lastWorked": "2026-11",
+      "lastWorked": "2026-12",
       "active": true,
       "url": "https://app.tabu.hr/",
       "actionLabel": "Sign in"
@@ -82,7 +82,7 @@ window.PORTFOLIO = {
       "description": "Salary benchmarking for HR and finance teams. No sign-in, a made-up company, altered amounts.",
       "status": "live",
       "started": "2026-07",
-      "lastWorked": "2026-11",
+      "lastWorked": "2026-12",
       "active": true,
       "url": "https://business-app.tabu.hr/demo?lang=en"
     },
@@ -91,7 +91,7 @@ window.PORTFOLIO = {
       "description": "Organizations in one industry benchmark pay against each other. No sign-in, made-up organizations, in Croatian.",
       "status": "live",
       "started": "2026-10",
-      "lastWorked": "2026-11",
+      "lastWorked": "2026-12",
       "active": true,
       "url": "https://industry.tabu.hr/demo"
     },
@@ -100,7 +100,7 @@ window.PORTFOLIO = {
       "description": "Free tools from Tabu: a salary calculator and an employee turnover cost calculator.",
       "status": "live",
       "started": "2026-09",
-      "lastWorked": "2026-09",
+      "lastWorked": "2026-11",
       "active": true,
       "url": "https://kalkulator.tabu.hr"
     },
@@ -127,7 +127,7 @@ window.PORTFOLIO = {
       "description": "Rules, skills, subagents, hooks and CI templates for teams building software with AI coding agents.",
       "status": "open-source",
       "started": "2026-10",
-      "lastWorked": "2026-10",
+      "lastWorked": "2026-11",
       "active": true,
       "url": "https://github.com/Vatroslav/ai-dev-playbook"
     },
@@ -153,7 +153,7 @@ window.PORTFOLIO = {
             "description": "My personal system, run through Claude Code: goals, tasks, health, finance and job search, each in its own repo. Every night an agent reads the day's conversations and logs each decision I made, with the reason.",
             "status": "private",
             "started": "2026-02",
-            "lastWorked": "2026-11",
+            "lastWorked": "2026-12",
             "active": true,
             "url": null,
             "featured": true
@@ -173,7 +173,7 @@ window.PORTFOLIO = {
             "description": "Claude Code mod: a pixel-art Norwich Terrier runs across a meadow above the prompt while Claude works.",
             "status": "open-source",
             "started": "2026-10",
-            "lastWorked": "2026-10",
+            "lastWorked": "2026-11",
             "active": true,
             "url": "https://github.com/Vatroslav/cc-mod-ferro"
           },
@@ -182,7 +182,7 @@ window.PORTFOLIO = {
             "description": "Claude Code mod: the prompt suggestion starts with a capital letter and ends with a full stop.",
             "status": "open-source",
             "started": "2026-10",
-            "lastWorked": "2026-10",
+            "lastWorked": "2026-11",
             "active": true,
             "url": "https://github.com/Vatroslav/cc-mod-suggestion-sentence-case"
           },
@@ -200,7 +200,7 @@ window.PORTFOLIO = {
             "description": "My personal finances: statements, spending analysis and a dashboard, with Claude running the process.",
             "status": "private",
             "started": "2026-07",
-            "lastWorked": "2026-11",
+            "lastWorked": "2026-12",
             "active": true,
             "url": null
           },
@@ -209,7 +209,7 @@ window.PORTFOLIO = {
             "description": "My spoken and written English: a log of recurring mistakes with their cause in Croatian, and a practice program.",
             "status": "private",
             "started": "2026-07",
-            "lastWorked": "2026-10",
+            "lastWorked": "2026-12",
             "active": true,
             "url": null
           },
@@ -218,7 +218,7 @@ window.PORTFOLIO = {
             "description": "Claude Code mod: my personal deadlines in a bar above the prompt.",
             "status": "private",
             "started": "2026-10",
-            "lastWorked": "2026-10",
+            "lastWorked": "2026-12",
             "active": true,
             "url": null
           },
@@ -290,7 +290,7 @@ window.PORTFOLIO = {
             "description": "Claude Code mod: a bar showing which background task is running and since when.",
             "status": "private",
             "started": "2026-10",
-            "lastWorked": "2026-10",
+            "lastWorked": "2026-11",
             "active": true,
             "url": null
           },
@@ -299,7 +299,7 @@ window.PORTFOLIO = {
             "description": "Claude Code mod: lists what a delete will remove and flags what can't be recovered.",
             "status": "private",
             "started": "2026-10",
-            "lastWorked": "2026-10",
+            "lastWorked": "2026-11",
             "active": true,
             "url": null
           }
@@ -314,7 +314,7 @@ window.PORTFOLIO = {
             "description": "Auto-skips Spotify songs you've recently scrobbled on Last.fm.",
             "status": "open-source",
             "started": "2025-10",
-            "lastWorked": "2026-10",
+            "lastWorked": "2026-11",
             "active": true,
             "url": "https://github.com/Vatroslav/spotify-auto-skipper",
             "featured": true
@@ -324,7 +324,7 @@ window.PORTFOLIO = {
             "description": "A personal read-later: paste a link or text, tick it off when done.",
             "status": "live",
             "started": "2026-06",
-            "lastWorked": "2026-10",
+            "lastWorked": "2026-12",
             "active": true,
             "url": "https://stashitforlater.com/",
             "featured": true
@@ -370,7 +370,7 @@ window.PORTFOLIO = {
             "description": "Builds a definitive ranked list of my favourite songs through tiers and head-to-head picks, then writes it to a Spotify playlist.",
             "status": "private",
             "started": "2026-06",
-            "lastWorked": "2026-06",
+            "lastWorked": "2026-11",
             "url": null
           },
           {
@@ -428,7 +428,7 @@ window.PORTFOLIO = {
             "description": "Chrome extension: one shortcut hides or shows the WhatsApp Web sidebar, the Gmail main menu and the Reddit right column.",
             "status": "open-source",
             "started": "2026-05",
-            "lastWorked": "2026-11",
+            "lastWorked": "2026-12",
             "active": true,
             "url": "https://github.com/Vatroslav/sidebar-toggle"
           },
@@ -464,7 +464,7 @@ window.PORTFOLIO = {
             "description": "This page. Plain HTML, CSS and JavaScript, with every number computed from one data file.",
             "status": "open-source",
             "started": "2026-11",
-            "lastWorked": "2026-11",
+            "lastWorked": "2026-12",
             "active": true,
             "url": "https://github.com/Vatroslav/Vatroslav.github.io"
           },
@@ -645,7 +645,7 @@ window.PORTFOLIO = {
             "description": "My knowledge base for making games.",
             "status": "private",
             "started": "2026-05",
-            "lastWorked": "2026-10",
+            "lastWorked": "2026-12",
             "active": true,
             "url": null
           },
@@ -747,7 +747,7 @@ window.PORTFOLIO = {
             "description": "Campaigns and quests in Faerun that I run as dungeon master.",
             "status": "private",
             "started": "2026-03",
-            "lastWorked": "2026-11",
+            "lastWorked": "2026-12",
             "active": true,
             "url": null
           },
@@ -772,7 +772,7 @@ window.PORTFOLIO = {
             "description": "My ratings, notes on each game and Steam sale verdicts.",
             "status": "private",
             "started": "2026-09",
-            "lastWorked": "2026-11",
+            "lastWorked": "2026-12",
             "active": true,
             "url": null
           },
