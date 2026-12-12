@@ -64,7 +64,7 @@
 
   /* Computed values */
 
-  const shownWork = data.work.concat(data.showCv && data.cv ? [data.cv] : []);
+  const shownWork = sortedItems(data.work).concat(data.showCv && data.cv ? [data.cv] : []);
   const groups = data.afterHours.groups;
   const afterHoursItems = groups.flatMap((group) => group.items);
 
@@ -179,14 +179,21 @@
     );
   }
 
-  function sortedItems(group) {
-    /* Featured first, then live, archived last, otherwise the order in the data file. */
+  function sortedItems(items) {
+    /* Featured first in the order of the data file, then live, archived last.
+       Outside featured the newest start comes first, ties by the latest lastWorked;
+       an item without a start (a period) stays on top. */
     const rank = (item) => {
       if (item.featured) return 0;
       if (item.status === "live") return 1;
       return item.status === "archived" ? 3 : 2;
     };
-    return group.items.slice().sort((a, b) => rank(a) - rank(b));
+    const newestFirst = (a, b) => {
+      if (rank(a) === 0) return 0;
+      const byStart = (b.started || "9999").localeCompare(a.started || "9999");
+      return byStart || (b.lastWorked || "").localeCompare(a.lastWorked || "");
+    };
+    return items.slice().sort((a, b) => rank(a) - rank(b) || newestFirst(a, b));
   }
 
   const boards = [];
@@ -195,7 +202,7 @@
     byId("groups").replaceChildren(
       ...groups.map((group, index) => {
         const headingId = "group-" + index;
-        const items = sortedItems(group);
+        const items = sortedItems(group.items);
         const board = el("div", { class: "board" }, items.map((item) => renderCell(item, "h4")));
         boards.push({ node: board, items: items, colsVar: "--board-cols" });
         return el("section", { class: "group", "aria-labelledby": headingId }, [
