@@ -67,7 +67,7 @@ window.PORTFOLIO = {
     },
     {
       "name": "Tabu C2C app",
-      "description": "Compare your salary with peers in the same position. The salary survey gets you an account.",
+      "description": "Compare your salary with peers in the same position. Built with Claude Code and live since June 2026, it replaced a slow BI report. The salary survey gets you an account.",
       "status": "live",
       "started": "2026-05",
       "lastWorked": "2026-11",
@@ -142,7 +142,7 @@ window.PORTFOLIO = {
           },
           {
             "name": "Personal OS",
-            "description": "My personal productivity system: goals, tasks, decisions and knowledge, run with AI assistance.",
+            "description": "My personal system, run through Claude Code: goals, tasks, health, finance and job search, each in its own repo. Every night an agent reads the day's conversations and logs each decision I made, with the reason.",
             "status": "private",
             "started": "2026-02",
             "lastWorked": "2026-11",
