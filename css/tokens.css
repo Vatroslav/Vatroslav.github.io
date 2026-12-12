@@ -105,7 +105,7 @@
   --group-top: var(--space-18);
   --section-top: var(--space-24);
   --board-cols: 8;
-  --work-cols: 4;
+  --work-cols: 5;
   --featured-rows: 2;
   --board-row-min: 250px;
   --image-slot-height: 220px;

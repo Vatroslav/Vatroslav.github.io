@@ -6,10 +6,11 @@
 // A period replaces all of that in the cell and does not count towards any computed number.
 // actionLabel: "Issue" replaces the default Try it or Source wording on the cell's link.
 // Counts are computed from this file; never type them by hand.
-// Order is computed too: featured first in the order written here, then live, then the rest,
-// archived last; within each, the newest started first. Where an item goes in this file only
-// matters among featured items and between items with the same started and lastWorked.
-// A featured cell is two columns wide in the After hours groups; in work it only comes first.
+// work keeps the order written here and has no featured items.
+// In the After hours groups the order is computed: featured first in the order written here,
+// then live, then the rest, archived last; within each, the newest started first. There, where
+// an item goes in this file only matters among featured items and between items with the same
+// started and lastWorked. A featured cell there is two columns wide.
 // The name, tagline, profile links, section headings, intro and the noscript link lists also
 // exist as static HTML in index.html for readers without JavaScript. Change them in both places.
 // The share image og.png also shows the name and tagline, so it has to be redone if they change.
@@ -63,8 +64,7 @@ window.PORTFOLIO = {
       "status": "live",
       "lastWorked": null,
       "period": "Since 2022",
-      "url": "https://tabu.hr/en",
-      "featured": true
+      "url": "https://tabu.hr/en"
     },
     {
       "name": "Tabu C2C app",
@@ -74,8 +74,7 @@ window.PORTFOLIO = {
       "lastWorked": "2026-11",
       "active": true,
       "url": "https://app.tabu.hr/",
-      "actionLabel": "Sign in",
-      "featured": true
+      "actionLabel": "Sign in"
     },
     {
       "name": "Tabu C2B demo",
@@ -84,8 +83,7 @@ window.PORTFOLIO = {
       "started": "2026-07",
       "lastWorked": "2026-11",
       "active": true,
-      "url": "https://business-app.tabu.hr/demo?lang=en",
-      "featured": true
+      "url": "https://business-app.tabu.hr/demo?lang=en"
     },
     {
       "name": "Tabu industry demo",
@@ -130,8 +128,7 @@ window.PORTFOLIO = {
       "started": "2026-10",
       "lastWorked": "2026-10",
       "active": true,
-      "url": "https://github.com/Vatroslav/ai-dev-playbook",
-      "featured": true
+      "url": "https://github.com/Vatroslav/ai-dev-playbook"
     },
     {
       "name": "Next.js CSP nonce repro",
