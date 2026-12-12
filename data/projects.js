@@ -550,6 +550,15 @@ window.PORTFOLIO = {
             "url": "https://vatroslav.github.io/nestworks/"
           },
           {
+            "name": "Ferrodoku",
+            "description": "Logic puzzle made for my wife. Every piece is the face of my dog Ferro: one per row, column and colored area, and no two may touch. No ads, works offline.",
+            "status": "live",
+            "started": "2026-12",
+            "lastWorked": "2026-12",
+            "active": true,
+            "url": "https://vatroslav.github.io/ferrodoku/"
+          },
+          {
             "name": "Choose Your Leaders",
             "description": "Deduction puzzle: defend a castle by putting the right people in four roles, when the visible stats lie.",
             "status": "private",
