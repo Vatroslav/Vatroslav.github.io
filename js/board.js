@@ -64,7 +64,10 @@
 
   /* Computed values */
 
-  const shownWork = sortedItems(data.work).concat(data.showCv && data.cv ? [data.cv] : []);
+  /* In At work featured only puts an item first; its cell keeps the normal size so a row holds --work-cols cells. */
+  const shownWork = sortedItems(data.work)
+    .map(({ featured, ...item }) => item)
+    .concat(data.showCv && data.cv ? [data.cv] : []);
   const groups = data.afterHours.groups;
   const afterHoursItems = groups.flatMap((group) => group.items);
 

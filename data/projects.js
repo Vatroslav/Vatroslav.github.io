@@ -9,6 +9,7 @@
 // Order is computed too: featured first in the order written here, then live, then the rest,
 // archived last; within each, the newest started first. Where an item goes in this file only
 // matters among featured items and between items with the same started and lastWorked.
+// A featured cell is two columns wide in the After hours groups; in work it only comes first.
 // The name, tagline, profile links, section headings, intro and the noscript link lists also
 // exist as static HTML in index.html for readers without JavaScript. Change them in both places.
 // The share image og.png also shows the name and tagline, so it has to be redone if they change.
