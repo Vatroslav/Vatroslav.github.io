@@ -105,6 +105,24 @@ window.PORTFOLIO = {
       "url": "https://kalkulator.tabu.hr"
     },
     {
+      "name": "Tabu salary advice",
+      "description": "Personalized advice on how to raise your salary, written by an OpenAI model from weekly market data. In production since 2024; I picked the current model with an A/B test.",
+      "status": "private",
+      "started": "2024-07",
+      "lastWorked": "2026-10",
+      "active": true,
+      "url": null
+    },
+    {
+      "name": "Tabu OS",
+      "description": "How I run Tabu's operations through Claude Code: 40+ custom skills for daily triage across mail, calendar and CRM, and a Pipedrive MCP server with 28 tools I built.",
+      "status": "private",
+      "started": "2026-02",
+      "lastWorked": "2026-12",
+      "active": true,
+      "url": null
+    },
+    {
       "name": "AI Dev Playbook",
       "description": "Rules, skills, subagents, hooks and CI templates for teams building software with AI coding agents.",
       "status": "open-source",
