@@ -8,9 +8,10 @@
 // Counts are computed from this file; never type them by hand.
 // work keeps the order written here and has no featured items.
 // In the After hours groups the order is computed: featured first in the order written here,
-// then live, then the rest, archived last; within each, the newest started first. There, where
-// an item goes in this file only matters among featured items and between items with the same
-// started and lastWorked. A featured cell there is two columns wide.
+// then live, then the rest, archived last; within each, the newest started first, or the latest
+// lastWorked first in a group with "sortBy": "lastWorked". There, where an item goes in this file
+// only matters among featured items and between items with the same started and lastWorked.
+// A featured cell there is two columns wide.
 // The name, tagline, profile links, section headings, intro and the noscript link lists also
 // exist as static HTML in index.html for readers without JavaScript. Change them in both places.
 // The share image og.png also shows the name and tagline, so it has to be redone if they change.
@@ -145,17 +146,8 @@ window.PORTFOLIO = {
     "groups": [
       {
         "name": "Claude Code and AI tooling",
+        "sortBy": "lastWorked",
         "items": [
-          {
-            "name": "Text Review",
-            "description": "Figma-style comments on text for Claude Code: select words, comment, see word-level changes between versions.",
-            "status": "open-source",
-            "started": "2026-10",
-            "lastWorked": "2026-10",
-            "active": true,
-            "url": "https://github.com/Vatroslav/cc-text-review",
-            "featured": true
-          },
           {
             "name": "Personal OS",
             "description": "My personal system, run through Claude Code: goals, tasks, health, finance and job search, each in its own repo. Every night an agent reads the day's conversations and logs each decision I made, with the reason.",
@@ -164,6 +156,16 @@ window.PORTFOLIO = {
             "lastWorked": "2026-11",
             "active": true,
             "url": null,
+            "featured": true
+          },
+          {
+            "name": "Text Review",
+            "description": "Figma-style comments on text for Claude Code: select words, comment, see word-level changes between versions.",
+            "status": "open-source",
+            "started": "2026-10",
+            "lastWorked": "2026-10",
+            "active": true,
+            "url": "https://github.com/Vatroslav/cc-text-review",
             "featured": true
           },
           {

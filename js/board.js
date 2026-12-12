@@ -180,10 +180,10 @@
     );
   }
 
-  function sortedItems(items) {
+  function sortedItems(items, sortBy) {
     /* Featured first in the order of the data file, then live, archived last.
        Outside featured the newest start comes first, ties by the latest lastWorked;
-       an item without a start (a period) stays on top. */
+       with sortBy "lastWorked" the latest lastWorked comes first, ties by the newest start. */
     const rank = (item) => {
       if (item.featured) return 0;
       if (item.status === "live") return 1;
@@ -192,7 +192,8 @@
     const newestFirst = (a, b) => {
       if (rank(a) === 0) return 0;
       const byStart = (b.started || "9999").localeCompare(a.started || "9999");
-      return byStart || (b.lastWorked || "").localeCompare(a.lastWorked || "");
+      const byLastWorked = (b.lastWorked || "").localeCompare(a.lastWorked || "");
+      return sortBy === "lastWorked" ? byLastWorked || byStart : byStart || byLastWorked;
     };
     return items.slice().sort((a, b) => rank(a) - rank(b) || newestFirst(a, b));
   }
@@ -203,7 +204,7 @@
     byId("groups").replaceChildren(
       ...groups.map((group, index) => {
         const headingId = "group-" + index;
-        const items = sortedItems(group.items);
+        const items = sortedItems(group.items, group.sortBy);
         const board = el("div", { class: "board" }, items.map((item) => renderCell(item, "h4")));
         boards.push({ node: board, items: items, colsVar: "--board-cols" });
         return el("section", { class: "group", "aria-labelledby": headingId }, [
